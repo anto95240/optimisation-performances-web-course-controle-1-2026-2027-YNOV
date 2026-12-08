@@ -29,7 +29,6 @@ final class CarouselController extends AbstractController
 
             $carousel[$id]['files'][] = [
                 'filename_disk' => $row['filename_disk'],
-                // nom sans extension, utilisé pour les versions optimisées
                 'base' => pathinfo($row['filename_disk'], PATHINFO_FILENAME),
             ];
         }

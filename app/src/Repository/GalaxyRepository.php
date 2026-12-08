@@ -16,11 +16,6 @@ class GalaxyRepository extends ServiceEntityRepository
         parent::__construct($registry, Galaxy::class);
     }
 
-    /**
-     * Une seule requête pour toute la page /carousel (remplace ~164 requêtes).
-     *
-     * @return array<int, array{galaxy_id: string, title: string, description: string, filename_disk: string}>
-     */
     public function findCarouselRows(): array
     {
         return $this->getEntityManager()->getConnection()->fetchAllAssociative(<<<'SQL'
